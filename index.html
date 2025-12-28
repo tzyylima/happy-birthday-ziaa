@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untukmu</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #0b0f14, #111827);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Georgia", serif;
+  color: #f9fafb;
+}
+
+.card {
+  max-width: 420px;
+  background: rgba(17, 24, 39, 0.9);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+
+/* LOVE */
+.heart {
+  width: 140px;
+  height: 120px;
+  position: relative;
+  margin: 0 auto 20px;
+  animation: beat 2s infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 110px;
+  background: #ef4444;
+  border-radius: 70px 70px 0 0;
+  top: 0;
+}
+
+.heart::before {
+  left: 70px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+/* FOTO */
+.heart img {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  top: 25px;
+  left: 25px;
+  z-index: 2;
+  border: 3px solid #fff;
+}
+
+/* ANIMASI */
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 16px;
+  font-weight: normal;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.95;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* BUTTON PLAY */
+.play-btn {
+  margin-top: 20px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #ef4444;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+.play-btn:hover {
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- LOVE + FOTO -->
+  <div class="heart">
+    <img src="https://files.catbox.moe/j94ce5.jpg" alt="senyummu">
+  </div>
+
+  <!-- PUISI -->
+  <h1>Selamat Ulang Tahun</h1>
+
+  <p>
+    Aku tahu waktuku sempat terlambat,<br>
+    tapi doa tidak pernah benar-benar kehilangan arah.<br><br>
+
+    Semoga di umur yang bertambah ini,<br>
+    kamu selalu dikelilingi hal-hal yang menenangkan,<br>
+    langkahmu ringan,<br>
+    dan hatimu menemukan tempat pulang yang paling jujur.<br><br>
+
+    Terima kasih,<br>
+    untuk semua yang pernah singgah,<br>
+    dan semua yang pernah berarti.
+  </p>
+
+  <!-- BUTTON PLAY -->
+  <button class="play-btn" onclick="playMusic()">▶ Putar Lagu</button>
+
+  <div class="footer">
+    — dari seseorang yang pernah peduli
+  </div>
+
+</div>
+
+<!-- AUDIO -->
+<audio id="music">
+  <source src="https://files.catbox.moe/v498o3.m4a" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic() {
+  const audio = document.getElementById("music");
+  audio.play();
+}
+</script>
+
+</body>
+</html>
